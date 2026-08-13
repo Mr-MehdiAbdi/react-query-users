@@ -6,12 +6,19 @@ const fetchUsers = async () => {
 };
 
 function HomePage() {
-  const { data = [], isLoading } = useQuery({
+  const {
+    data = [],
+    isLoading,
+    isError,
+    error,
+  } = useQuery({
     queryKey: ['users'],
     queryFn: fetchUsers,
   });
+  console.log({ data, isLoading, isError, error });
 
   if (isLoading) return <h1>Loading</h1>;
+  if (isError) return <h1>Error: {error.message}</h1>;
   return (
     <div>
       {data.map((user) => (
