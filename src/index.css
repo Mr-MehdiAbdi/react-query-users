@@ -1,17 +1,18 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
+  --text: #687078;
+  --text-h: #172126;
+  --bg: #f4f6f3;
+  --surface: #ffffff;
+  --border: #d9dfda;
   --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --accent: #d46b45;
+  --accent-bg: rgba(212, 107, 69, 0.12);
+  --accent-border: rgba(212, 107, 69, 0.5);
+  --social-bg: rgba(255, 255, 255, 0.6);
+  --shadow: rgba(23, 33, 38, 0.12) 0 18px 40px -20px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: 'Avenir Next', 'Trebuchet MS', sans-serif;
+  --heading: 'Avenir Next', 'Trebuchet MS', sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -50,6 +51,7 @@
 
 body {
   margin: 0;
+  background: var(--bg);
 }
 
 #root {
@@ -62,6 +64,21 @@ body {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #a9b2b1;
+    --text-h: #f2f5f1;
+    --bg: #172126;
+    --surface: #223137;
+    --border: #344247;
+    --accent: #ee956e;
+    --accent-bg: rgba(238, 149, 110, 0.14);
+    --accent-border: rgba(238, 149, 110, 0.5);
+    --social-bg: rgba(42, 56, 61, 0.7);
+    --shadow: rgba(0, 0, 0, 0.3) 0 18px 40px -20px;
+  }
 }
 
 h1,
