@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 
 const fetchUsers = async () => {
+  console.log('Fetching ...');
+
   return axios.get('https://jsonplaceholder.typicode.com/users').then((res) => res.data);
 };
 
@@ -11,20 +13,31 @@ function UsersPage() {
     isLoading,
     isError,
     error,
+    refetch,
   } = useQuery({
     queryKey: ['users'],
     queryFn: fetchUsers,
-    cacheTime: 5000,
-    staleTime: 10000,
-    refetchOnWindowFocus: false,
+    //cacheTime: 2000,
+    // staleTime: 5 * 1000,
+    //refetchOnWindowFocus: false,
+    //refetchOnMount: false,
+    //refetchInterval: 2000,
+    //enabled: false, // disable the query from automatically running
+    onSuccess: (data) => {
+      console.log('Perform side effect after data fetching', data);
+    },
+    onError: (error) => {
+      console.log('Perform side effect after encountering error', error);
+    },
   });
   console.log({ data, isLoading, isError, error });
 
-  if (isLoading) return <h1>Loading</h1>;
-  if (isError) return <h1>Error: {error.message}</h1>;
+  //if (isLoading) return <h1>Loading</h1>;
+  // if (isError) return <h1>Error: {error.message}</h1>;
   return (
     <div>
-      {data.map((user) => (
+      <button onClick={refetch}>Fetch Users</button> {isLoading && <h1>Loading</h1>}
+      {data?.map((user) => (
         <h3 key={user.id}>{user.name}</h3>
       ))}
     </div>
